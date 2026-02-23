@@ -7,9 +7,52 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="assets/icons/logo-portfolio.svg" type="svg">
     <script src="script.js" defer></script>
+    <style>
+        body {
+            background-color: black;
+            height:100vh;
+            width: 100%;
+        }
+        .container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+        }
+        p {
+            color: white;
+            font-size: 1em;
+        }
+        .container div {
+            display: flex;
+            gap:10px;
+            justify-content: center;
+        }
+        a {
+            text-decoration: none;
+            color:white;
+            opacity: .3;
+            transition: opacity .3s ease;
+            font-size:.7em;
+            font-style: italic;
+        }
+        a:hover {
+            opacity: .8;
+        }
+    </style>
 </head>
 <body>    
-    <div class="background" id="background">
+    <div class="container">
+        <p>martin villette</p>
+        <div>
+            <a href="https://www.linkedin.com/in/martinvillette">linkedin</a>
+            <a href="https://github.com/MartinVillette/">github</a>
+        </div>
+    </div>
+    <!-- <div class="background" id="background">
         <div class="grain"></div>
     </div>
 
@@ -25,10 +68,6 @@
                 <span class="project-title">Park à Paris</span>
                 <span class="project-date">2025</span>
             </a>
-            <!-- <a href="projects/educapture.html" class="project-button" data-image="assets/images/educapture-preview.png" data-color="#fc8c8c">
-                <span class="project-title">EduCapture</span>
-                <span class="project-date">2024</span>
-            </a> -->
             <a href="projects/ai-japanese.html" class="project-button" data-image="assets/images/ai-japanese-preview.png" data-color="#d0bcff">
                 <span class="project-title">AI-powered Japanese Learning App</span>
                 <span class="project-date">2024</span>
@@ -64,7 +103,6 @@
         
         <div class="navigation-links">
             <a class="navigation-link" href="about.html">About</a>
-            <!-- <a class="navigation-link" href="">Contact</a> -->
             <a class="navigation-link" href="https://linkedin.com/in/martinvillette" target="_blank">LinkedIn</a>
             <a class="navigation-link" href="https://github.com/MartinVillette/" target="_blank">Github</a>
         </div>
@@ -74,6 +112,6 @@
     <video class="project-video" muted loop>
         <source src="" type="video/mp4">
         Your browser does not support the video tag.
-    </video>
+    </video> -->
 </body>
 </html>
