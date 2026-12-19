@@ -48,6 +48,10 @@ modules.set('js/data/pictures.js', `const pictures = {\n${entries.join('\n')}\n}
 const script = [...modules].map(([file, source]) => `// ${file}\n${source.trim()}\n`).join('\n');
 
 let html = await read('index.html');
+const icon = Buffer.from(await read('icon.svg')).toString('base64');
+html = html
+  .replace('href="icon.svg"', `href="data:image/svg+xml;base64,${icon}"`)
+  .replace(/ *<link rel="apple-touch-icon".*\n/, '');
 html = await replaceAsync(
   html,
   /<link rel="stylesheet" href="(css\/.+?)"\s*\/?>/g,

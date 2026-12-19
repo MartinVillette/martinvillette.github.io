@@ -11,6 +11,8 @@ const types = {
   '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.png': 'image/png',
 };
 
 createServer(async (request, response) => {
