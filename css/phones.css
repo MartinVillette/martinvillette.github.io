@@ -1,0 +1,215 @@
+/* phones */
+
+#menubtn {
+  display: none;
+}
+@media (max-width: 700px) {
+  #top {
+    padding: 6px 14px;
+    align-items: center;
+  }
+  .brand {
+    padding-top: 4px;
+    min-width: 0;
+  }
+  .brand b {
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    white-space: nowrap;
+  }
+  .brand span {
+    font-size: 10.5px;
+    max-width: 62vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #menubtn {
+    display: inline-flex;
+    min-height: 44px;
+  }
+  .tools {
+    position: fixed;
+    top: 54px;
+    right: 10px;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    row-gap: 0;
+    min-width: 210px;
+    padding: 6px 18px 10px;
+    background: rgba(14, 15, 20, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  html.menuopen .tools {
+    display: flex;
+  }
+  .tools > * {
+    min-height: 46px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .tools > *:last-child {
+    border-bottom: 0;
+  }
+  .tools .lk::after {
+    bottom: 14px;
+  }
+  .sep {
+    display: none;
+  }
+  #chaps,
+  #years {
+    display: none !important;
+  }
+  #chap {
+    top: 58px;
+    left: 16px;
+    right: 16px;
+  }
+  #chap .d {
+    font-size: 40px;
+  }
+  #chap .t {
+    font-size: 14px;
+    line-height: 1.35;
+  }
+  #sub {
+    bottom: max(38px, 6vh);
+    width: calc(100% - 28px);
+    font-size: 17px;
+  }
+  #hint {
+    bottom: max(38px, 6vh);
+  }
+  #focus {
+    max-width: min(250px, 72vw);
+  }
+  #focus h3 {
+    font-size: 19px;
+  }
+  #focus::before {
+    inset: -18px -20px -12px -20px;
+  }
+  #prog {
+    height: 34px;
+  }
+  .bhd #bx {
+    font-size: 10px;
+  }
+  .cont dd {
+    font-size: clamp(14px, 4.45vw, 18px) !important;
+  }
+  .btitle h2 {
+    font-size: 40px;
+  }
+  .bhd,
+  .btitle {
+    padding: 0 4px;
+  }
+  .bsheet {
+    padding: 16px 12px;
+  }
+  .brow {
+    grid-template-columns: calc(var(--cw) * 6) minmax(0, 1fr) 7em;
+    gap: 8px;
+    padding: 12px 4px;
+    font-size: 10.5px;
+  }
+  .brow .st {
+    font-size: 10px;
+    letter-spacing: 0.05em;
+    gap: 6px;
+  }
+  .brow .mob-h,
+  .bth .mob-h {
+    display: none;
+  }
+  .bfoot {
+    margin: 14px 4px 0;
+  }
+  .pbar {
+    padding: 2px 12px;
+    gap: 8px;
+  }
+  .pbar > .lk:first-child {
+    font-size: 0;
+    gap: 0;
+  }
+  .pbar > .lk:first-child::before {
+    content: '← Flight';
+    font-size: 11px;
+  }
+  .pnav {
+    gap: 12px;
+  }
+  .pnav .k {
+    font-size: 10px;
+  }
+  .spec > div {
+    grid-template-columns: 86px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .pn a {
+    padding: 22px 14px 34px;
+  }
+  .pn a b {
+    font-size: 21px;
+  }
+  .sb {
+    padding: 18px 18px 30px;
+  }
+  .legend {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mapscroll {
+    padding: 12px 12px 4px;
+  }
+}
+@media (min-width: 701px) and (max-height: 480px) {
+  #top {
+    padding: 4px 14px;
+    align-items: center;
+  }
+  .brand b {
+    white-space: nowrap;
+  }
+  #menubtn {
+    display: inline-flex;
+    min-height: 44px;
+  }
+  .tools {
+    position: fixed;
+    top: 48px;
+    right: 10px;
+    display: none;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 26px;
+    max-height: calc(100vh - 62px);
+    overflow: auto;
+    padding: 4px 18px 8px;
+    background: rgba(14, 15, 20, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  html.menuopen .tools {
+    display: grid;
+  }
+  .tools > * {
+    min-height: 44px;
+  }
+  .sep {
+    display: none;
+  }
+  #chaps {
+    display: none !important;
+  }
+  #chap {
+    top: 56px;
+  }
+  #chap .d {
+    font-size: 32px;
+  }
+  #sub {
+    font-size: 16px;
+    bottom: 24px;
+  }
+}

@@ -1,0 +1,188 @@
+/* landing: the name over the real scene, before any flight */
+
+html.landing {
+  overflow: hidden;
+}
+html.paged #land {
+  visibility: hidden;
+}
+html.landing
+  :is(
+    #chaps,
+    #chap,
+    #hint,
+    #sub,
+    #prog,
+    #years,
+    #focus,
+    #view,
+    #end,
+    #dim,
+    #lead,
+    .brand,
+    #auto,
+    .speed,
+    .sep,
+    #mapbtn,
+    #viewbtn
+  ) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden;
+}
+html.landing :is(#auto, .speed, .sep, #mapbtn, #viewbtn) {
+  display: none !important;
+}
+html.landing #board {
+  background: rgba(6, 8, 14, 0.16);
+}
+#land {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  padding: clamp(76px, 13vh, 150px) max(18px, 2.6vw) 40px;
+  color: #fff;
+  text-shadow: var(--tsh);
+  overflow: hidden;
+  touch-action: none;
+}
+#land::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse max(54%, 420px) 46% at 8% 34%,
+    rgba(8, 30, 62, 0.3),
+    rgba(8, 30, 62, 0.16) 50%,
+    transparent 100%
+  );
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+#land.set::before {
+  opacity: 1;
+}
+#land.go {
+  pointer-events: none;
+}
+#land .k {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 11.5px;
+}
+#land .k i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--acc);
+  box-shadow: 0 0 0 3px rgba(255, 91, 46, 0.25);
+}
+#lname {
+  font: 300 clamp(60px, min(9.4vw, 19vh), 168px)/0.94 var(--f-disp);
+  letter-spacing: -0.05em;
+  margin: 0.16em 0 0.2em -0.05em;
+  white-space: nowrap;
+  perspective: 900px;
+}
+#lname .ln {
+  display: inline-block;
+}
+#lname .ln + .ln {
+  margin-left: 0.2em;
+}
+#lname i {
+  display: inline-block;
+  font-style: normal;
+  transform-origin: 50% 82%;
+  transform: rotateX(-92deg);
+  opacity: 0;
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 0.2s;
+  transition-delay: calc(var(--i) * 45ms);
+}
+#land p:not(.k) {
+  max-width: 37em;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+#lgo {
+  margin-top: 8px;
+  min-height: 48px;
+  font-size: 13px;
+  gap: 10px;
+}
+#lgo::after {
+  transform: scaleX(1);
+  bottom: 13px;
+}
+#lgo:hover {
+  color: #fff;
+}
+#lgo:hover::after {
+  background: var(--acc);
+}
+#land :is(p, .lrow) {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.5s,
+    transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+#land.set #lname i {
+  transform: none;
+  opacity: 1;
+}
+#land.set :is(p, .lrow) {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.55s;
+}
+#land.set .k {
+  transition-delay: 0s;
+}
+#land.out #lname i {
+  transform: rotateX(88deg);
+  opacity: 0;
+  transition-duration: 0.3s;
+  transition-delay: calc(var(--i) * 14ms);
+}
+#land.out :is(p, .lrow) {
+  opacity: 0;
+  transition-duration: 0.2s;
+  transition-delay: 0s;
+}
+@media (max-height: 520px) {
+  #land {
+    padding-top: 22px;
+  }
+  #lname {
+    margin: 0.08em 0 0.12em -0.05em;
+  }
+  .lrow {
+    margin-top: 0;
+  }
+}
+@media (max-width: 700px) {
+  #land {
+    padding-top: 88px;
+  }
+  #lname {
+    font-size: min(23vw, 15vh);
+  }
+  #lname .ln {
+    display: block;
+  }
+  #lname .ln + .ln {
+    margin-left: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #land * {
+    transition: none !important;
+  }
+}

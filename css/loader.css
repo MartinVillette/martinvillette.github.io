@@ -1,0 +1,102 @@
+/* loader */
+
+#loader.sky {
+  z-index: 17;
+}
+.insky #board {
+  background: rgba(6, 8, 14, 0.16);
+}
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  color: #1f4766;
+  transition: opacity 0.9s 0.1s;
+  overflow: hidden;
+}
+#loader.go {
+  opacity: 0;
+  pointer-events: none;
+}
+.lsky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(#74bde7, #95c7e1);
+}
+#shadow {
+  display: none !important;
+}
+html.insky {
+  overflow: hidden;
+}
+.insky :is(#top, #chap, #hint, #sub, #prog, #years, #focus, #scrim, #view, #end) {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+#fold {
+  position: absolute;
+  left: 50%;
+  top: var(--py, 60%);
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  width: calc(var(--pw, 420px) * 1.52);
+  height: calc(var(--pw, 420px) * 1.52);
+}
+#ltc {
+  display: block;
+  width: 280px;
+  height: 20px;
+  margin: 0 auto;
+}
+#lt span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#fold {
+  filter: drop-shadow(0 10px 14px rgba(30, 50, 80, 0.18));
+}
+#lt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: min(var(--py, 60%) + var(--pw, 420px) * 0.46, 100% - 26px);
+  text-align: center;
+  z-index: 1;
+  transition: opacity 0.4s;
+  font: 500 11px/1 var(--f-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+#shadow {
+  position: relative;
+  z-index: 1;
+  width: min(220px, 40vw);
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(20, 60, 90, 0.16);
+  margin-top: -14px;
+  filter: blur(2px);
+  transition: opacity 0.4s;
+}
+#loader.go #shadow {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  #fold,
+  #loader {
+    transition: none;
+  }
+  #tbw::after {
+    animation: none;
+  }
+}

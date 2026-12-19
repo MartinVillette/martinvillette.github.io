@@ -1,0 +1,177 @@
+/* Flight log interface */
+
+:root {
+  color-scheme: light;
+}
+:root {
+  --f-body: Geist, 'Helvetica Neue', Arial, sans-serif;
+  --f-disp: Geist, 'Helvetica Neue', Arial, sans-serif;
+  --f-mono: 'Geist Mono', ui-monospace, Menlo, Consolas, monospace;
+  --ink: #fff;
+  --mute: rgba(255, 255, 255, 0.66);
+  --line: rgba(255, 255, 255, 0.5);
+  --acc: #ff5b2e;
+  --tsh: 0 1px 2px rgba(6, 12, 26, 0.6), 0 0 5px rgba(6, 12, 26, 0.35), 0 0 16px rgba(6, 12, 26, 0.35);
+  --paper: #f2f0eb;
+  --paper-ink: #121212;
+  --paper-mute: #6b6862;
+  --paper-line: rgba(18, 18, 18, 0.14);
+  --sheet: rgba(14, 15, 20, 0.93);
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  background: #6fbbe8;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 15px/1.55 var(--f-body);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--f-disp);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+}
+p {
+  margin: 0;
+}
+.k {
+  font: 500 11px/1.4 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+:focus-visible {
+  outline: 1px solid var(--acc);
+  outline-offset: 4px;
+}
+#c {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 0;
+}
+#spacer {
+  position: relative;
+  z-index: -1;
+}
+html.paged {
+  overflow: hidden;
+}
+html.paged
+  :is(
+    #deco,
+    #top,
+    #chaps,
+    #chap,
+    #sub,
+    #hint,
+    #end,
+    #prog,
+    #vig,
+    #years,
+    #view,
+    #scrim,
+    #dim,
+    #lead,
+    #focus
+  ) {
+  visibility: hidden;
+}
+
+/* text links instead of buttons */
+
+.lk {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 1px;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: 500 11px/1 var(--f-mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  text-shadow: var(--tsh);
+  white-space: nowrap;
+}
+.lk::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.lk:hover::after,
+.lk[aria-pressed='true']::after,
+.lk[aria-expanded='true']::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.lk svg {
+  width: 8px;
+  height: 8px;
+  fill: currentColor;
+  flex: none;
+}
+
+#scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse min(760px, 70vw) min(420px, 52vh) at 0 0,
+      rgba(8, 14, 28, 0.42),
+      rgba(8, 14, 28, 0.18) 50%,
+      transparent 100%
+    ),
+    linear-gradient(rgba(8, 14, 28, 0.36), rgba(8, 14, 28, 0.2) 7%, rgba(8, 14, 28, 0) 18%);
+}
+#scrim::after {
+  content: '';
+  position: absolute;
+  inset: 68% 0 0;
+  background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.26));
+  transition: opacity 1.2s;
+}
+html.landing #scrim::after {
+  opacity: 0;
+}
+#dim {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at var(--x, 50%) var(--y, 50%),
+    rgba(6, 8, 16, 0) 0,
+    rgba(6, 8, 16, 0) 130px,
+    rgba(6, 8, 16, 0.42) 560px
+  );
+}

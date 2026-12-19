@@ -1,0 +1,21 @@
+import { $ } from '../core/util.js';
+
+export const subtitleEl = $('#sub');
+export const subtitleText = $('#sub span');
+export const hintEl = $('#hint');
+export const progressBar = $('#prog i');
+export const progressPlane = $('#prog s');
+export const chapterEl = $('#chap');
+export const focusEl = $('#focus');
+export const dimEl = $('#dim');
+export const leadEl = $('#lead');
+export const leadLine = $('#ll');
+export const leadDot = $('#lc');
+export const endEl = $('#end');
+export const typedText = $('#tbw');
+export const vignette = $('#vig');
+export const cardEl = $('#modal');
+export const pageEl = $('#page');
+export const autoplayButton = $('#auto');
+export const chapterIndex = $('#chaps');
+export const projected = new THREE.Vector3();

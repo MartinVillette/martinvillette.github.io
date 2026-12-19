@@ -1,0 +1,231 @@
+/* language switch */
+
+#top .brand {
+  margin-right: auto;
+}
+.brand em {
+  font-style: normal;
+  margin-left: -4px;
+}
+#lang {
+  gap: 5px;
+  flex: none;
+}
+#lang::after {
+  display: none;
+}
+#lang i {
+  font-style: normal;
+  opacity: 0.5;
+}
+#lang span {
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+#lang span.on {
+  opacity: 1;
+  box-shadow: 0 5px 0 -4px currentColor;
+}
+#lang:hover span {
+  opacity: 1;
+}
+.pend {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 26px);
+}
+html[lang='fr'] .flap.dest {
+  letter-spacing: 0;
+}
+@media (max-width: 700px) {
+  #top {
+    gap: 14px;
+  }
+  #lang {
+    min-height: 44px;
+    min-width: 30px;
+    justify-content: center;
+  }
+  #lang i,
+  #lang span.on {
+    display: none;
+  }
+  #lang span {
+    opacity: 1;
+  }
+  .pend > a[href='#projects'] {
+    font-size: 0;
+    gap: 6px;
+  }
+  .pend > a[href='#projects']::before {
+    content: 'All';
+    font-size: 11px;
+  }
+  html[lang='fr'] .pend > a[href='#projects']::before {
+    content: 'Tous';
+  }
+  html[lang='fr'] .pbar > .lk:first-child::before {
+    content: '← Vol';
+  }
+}
+/* pages dressed in the colours of their picture */
+
+.shot {
+  background: var(--shot, #ddd);
+}
+.seam .shot img {
+  box-shadow: none;
+}
+.case h1,
+.yr {
+  text-wrap: balance;
+}
+
+#viewbtn svg {
+  width: 14px;
+  height: 11.7px;
+  filter: drop-shadow(0 1px 2px rgba(6, 12, 26, 0.45));
+}
+#viewbtn {
+  min-width: 30px;
+  justify-content: center;
+}
+#viewbtn::after {
+  left: 8px;
+  right: 8px;
+}
+#hint {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 12px;
+}
+#hint svg {
+  flex: none;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 1px 3px rgba(6, 12, 26, 0.5));
+}
+#hint .hm1 {
+  width: 24px;
+  height: 38px;
+}
+#hint .hm2 {
+  width: 30px;
+  height: 46px;
+  display: none;
+}
+#hint.tch .hm1 {
+  display: none;
+}
+#hint.tch .hm2 {
+  display: block;
+}
+#hint .wh {
+  stroke-width: 2.4;
+}
+#hint .fg {
+  fill: #fff;
+  stroke: none;
+}
+#hint .tr {
+  stroke-width: 2.2;
+  opacity: 0.55;
+  stroke-dasharray: 19;
+  stroke-dashoffset: 19;
+}
+#hint .sp {
+  opacity: 0.7;
+}
+#hint.on .wh {
+  animation: wheel 1.7s cubic-bezier(0.4, 0, 0.3, 1) infinite;
+}
+#hint.on .fg {
+  animation: swp 2s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+#hint.on .tr {
+  animation: swt 2s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+@keyframes wheel {
+  0% {
+    transform: translateY(-1px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  62% {
+    transform: translateY(12px);
+    opacity: 1;
+  }
+  82%,
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+@keyframes swp {
+  0% {
+    transform: none;
+    opacity: 0;
+  }
+  16% {
+    transform: none;
+    opacity: 1;
+  }
+  64% {
+    transform: translateY(-21px);
+    opacity: 1;
+  }
+  84%,
+  100% {
+    transform: translateY(-21px);
+    opacity: 0;
+  }
+}
+@keyframes swt {
+  0%,
+  16% {
+    stroke-dashoffset: 19;
+    opacity: 0.55;
+  }
+  64% {
+    stroke-dashoffset: 0;
+    opacity: 0.55;
+  }
+  84%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hint * {
+    animation: none !important;
+  }
+}
+@media (max-width: 700px) {
+  .lrow #lgo {
+    margin-right: 42vw;
+  }
+}
+.lrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(20px, 2.4vw, 36px);
+  margin-top: 8px;
+}
+.lrow #lgo {
+  margin-top: 0;
+}
+.lrow a.lk {
+  min-height: 48px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.94);
+}
+.lrow a.lk::after {
+  bottom: 14px;
+}

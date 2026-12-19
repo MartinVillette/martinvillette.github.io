@@ -1,0 +1,138 @@
+/* flight map */
+
+html.mapopen {
+  overflow: hidden;
+}
+#map {
+  position: fixed;
+  inset: 0;
+  z-index: 14;
+  display: grid;
+  place-items: center;
+  padding: clamp(10px, 3vw, 40px);
+  background: rgba(6, 8, 16, 0.5);
+}
+.mapsheet {
+  position: relative;
+  width: min(1180px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  color: var(--paper-ink);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(25% - 1px),
+      rgba(0, 0, 0, 0.06) 25%,
+      transparent calc(25% + 1px),
+      transparent calc(50% - 1px),
+      rgba(0, 0, 0, 0.09) 50%,
+      transparent calc(50% + 1px),
+      transparent calc(75% - 1px),
+      rgba(0, 0, 0, 0.06) 75%,
+      transparent calc(75% + 1px)
+    ),
+    var(--paper);
+  animation: unfold 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes unfold {
+  from {
+    clip-path: inset(0 46% 0 46%);
+    transform: scaleY(0.92);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mapsheet {
+    animation: none;
+  }
+}
+.mapsheet .shd {
+  background: transparent;
+  position: static;
+}
+.mapscroll {
+  overflow-x: auto;
+  padding: 16px 22px 6px;
+}
+#mapsvg {
+  display: block;
+  width: 100%;
+  min-width: 860px;
+  height: auto;
+}
+#mapsvg text {
+  font: 500 8.5px var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  fill: var(--paper-mute);
+}
+#mapsvg .ct {
+  fill: var(--paper-ink);
+  font-size: 9.5px;
+}
+#mapsvg .pin {
+  cursor: pointer;
+  outline: none;
+}
+#mapsvg .pin :is(circle, rect) {
+  fill: var(--paper);
+  stroke: var(--paper-ink);
+  stroke-width: 1;
+  transition:
+    fill 0.2s,
+    stroke 0.2s;
+}
+#mapsvg .pin text {
+  fill: var(--paper-ink);
+  font-size: 7.5px;
+  letter-spacing: 0;
+}
+#mapsvg .pin:is(:hover, :focus-visible, .hl) :is(circle, rect) {
+  fill: var(--acc);
+  stroke: var(--acc);
+}
+#mapsvg .pin:is(:hover, :focus-visible, .hl) text {
+  fill: #fff;
+}
+#mapsvg .here {
+  fill: var(--acc);
+  font-size: 8px;
+}
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 6px 22px 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  column-gap: 28px;
+}
+.legend button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr);
+  gap: 2px 12px;
+  align-items: baseline;
+  min-height: 44px;
+  padding: 10px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--paper-line);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.legend b {
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.legend button .k:last-child {
+  grid-column: 2;
+}
+.legend button:hover b,
+.legend button:focus-visible b {
+  color: var(--acc);
+}

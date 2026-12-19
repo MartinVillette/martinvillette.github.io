@@ -1,117 +1,274 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Martin Villette</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="assets/icons/logo-portfolio.svg" type="svg">
-    <script src="script.js" defer></script>
-    <style>
-        body {
-            background-color: black;
-            height:100vh;
-            width: 100%;
-        }
-        .container {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-        }
-        p {
-            color: white;
-            font-size: 1em;
-        }
-        .container div {
-            display: flex;
-            gap:10px;
-            justify-content: center;
-        }
-        a {
-            text-decoration: none;
-            color:white;
-            opacity: .3;
-            transition: opacity .3s ease;
-            font-size:.7em;
-            font-style: italic;
-        }
-        a:hover {
-            opacity: .8;
-        }
-    </style>
-</head>
-<body>    
-    <div class="container">
-        <p>martin villette</p>
-        <div>
-            <a href="https://www.linkedin.com/in/martinvillette">linkedin</a>
-            <a href="https://github.com/MartinVillette/">github</a>
-        </div>
+    <meta
+      name="description"
+      content="Martin Villette, software engineer at Amazon in Luxembourg. I love turning the ideas in my head into real things."
+    />
+    <meta
+      name="claude:search"
+      content="Martin Villette’s storytelling portfolio. A paper plane folds itself, introduces its author on a landing page high in the sky with a one-page summary, then dives down and flies through a papercraft 3D landscape as you scroll. A split-flap departure board offers separate flights: the whole story, studies, work experience, projects and hobbies. Project cards open case files with links to code and live sites. Similar to scrollytelling sites and diorama-style 3D portfolios."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@700&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/flight.css" />
+    <link rel="stylesheet" href="css/loader.css" />
+    <link rel="stylesheet" href="css/pages.css" />
+    <link rel="stylesheet" href="css/map.css" />
+    <link rel="stylesheet" href="css/board.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <link rel="stylesheet" href="css/phones.css" />
+    <link rel="stylesheet" href="css/cursor.css" />
+    <link rel="stylesheet" href="css/player.css" />
+    <link rel="stylesheet" href="css/colours.css" />
+    <link rel="stylesheet" href="css/motion.css" />
+    <link rel="stylesheet" href="css/summary.css" />
+  </head>
+  <body>
+    <div id="loader" role="status" aria-live="polite">
+      <div class="lsky" aria-hidden="true"></div>
+      <canvas id="fold" width="2" height="2" aria-hidden="true"></canvas>
+      <p id="lt">
+        <canvas id="ltc" width="2" height="2" aria-hidden="true"></canvas><span>Folding the plane</span>
+      </p>
     </div>
-    <!-- <div class="background" id="background">
-        <div class="grain"></div>
-    </div>
+    <script src="js/loader/fold-film.js"></script>
+    <script src="js/loader/loader.js"></script>
 
-    <div class="cursor-circle" id="cursorCircle"></div>
-    
-    <div class="portfolio-container">
-        <div class="project-buttons">
-            <a href="projects/pokemon-ar-cards.html" class="project-button" data-color="#FF6B35">
-                <span class="project-title">Pokemon AR Cards</span>
-                <span class="project-date">2025</span>
-            </a>
-            <a href="projects/park-a-paris.html" class="project-button" data-video="assets/videos/park-a-paris-preview.mp4" data-color="#266bb7">
-                <span class="project-title">Park à Paris</span>
-                <span class="project-date">2025</span>
-            </a>
-            <a href="projects/ai-japanese.html" class="project-button" data-image="assets/images/ai-japanese-preview.png" data-color="#d0bcff">
-                <span class="project-title">AI-powered Japanese Learning App</span>
-                <span class="project-date">2024</span>
-            </a>
-            <a href="projects/zombie-game.html" class="project-button" data-video="assets/videos/zombie-game-preview.mp4" data-color="#438734">
-                <span class="project-title">Zombie Game</span>
-                <span class="project-date">2024</span>
-            </a>
-            <a href="projects/event-app.html" class="project-button" data-image="assets/images/event-app-preview.png" data-color="#a8e6cf">
-                <span class="project-title">Event Planning and Coordination App</span>
-                <span class="project-date">2023</span>
-            </a>
-            <a href="projects/drone-delivery.html" class="project-button" data-image="assets/images/drone-delivery-preview.png" data-color="#8494a4">
-                <span class="project-title">Drone Delivery Path</span>
-                <span class="project-date">2023</span>
-            </a>
-            <a href="projects/forest-fire-propagation-simulation.html" class="project-button" data-image="assets/images/forest-fire-preview.gif" data-color="#FF6B35">
-                <span class="project-title">Forest Fire Propagation Simulation</span>
-                <span class="project-date">2022</span>
-            </a>
-            <a href="projects/bubble-bellevue.html" class="project-button" data-video="assets/videos/bubble-bellevue-preview.mp4" data-color="#9fb1ff">
-                <span class="project-title">Bubble Bellevue</span>
-                <span class="project-date">2022</span>
-            </a>
-        </div>
+    <div id="warpfx" aria-hidden="true"></div>
+    <canvas id="c" aria-label="A paper plane flying over a papercraft landscape"></canvas>
+    <div id="spacer"></div>
+    <div id="scrim" aria-hidden="true"></div>
+    <div id="dim" aria-hidden="true"></div>
+    <div id="years" aria-hidden="true"></div>
+    <svg id="lead" aria-hidden="true">
+      <line id="ll" />
+      <circle id="lc" r="3.5" />
+    </svg>
+    <div id="focus">
+      <p class="k" id="fk"></p>
+      <h3 id="ft"></h3>
+      <button class="lk" id="fb">View project →</button>
     </div>
-
-    <div class="header">
-        <div class="header-content">
-            <h1 class="title">Hi, I'm <span id="name">Martin Villette</span></h1>
-            <p class="subtitle">Software Engineer • Generalist Engineer • Full-Stack Developer </p>
-        </div>
-        
-        <div class="navigation-links">
-            <a class="navigation-link" href="about.html">About</a>
-            <a class="navigation-link" href="https://linkedin.com/in/martinvillette" target="_blank">LinkedIn</a>
-            <a class="navigation-link" href="https://github.com/MartinVillette/" target="_blank">Github</a>
-        </div>
+    <header id="top">
+      <a class="brand" href="#" aria-label="Back to the intro"
+        ><b><i></i>Martin Villette<em class="hide-s">· flight log</em></b
+        ><span id="fln">Software engineer at Amazon</span></a
+      >
+      <button class="lk" id="menubtn" aria-expanded="false" aria-controls="tools">
+        <svg viewBox="0 0 10 10" aria-hidden="true">
+          <path d="M0 1h10v1.4H0zM0 4.3h10v1.4H0zM0 7.6h10V9H0z" /></svg
+        >Menu
+      </button>
+      <nav class="tools" id="tools" aria-label="Controls">
+        <button class="lk" id="auto" aria-pressed="false">
+          <svg class="ia" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z" /></svg
+          ><svg class="ip" viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0h3v10H1zM6 0h3v10H6z" /></svg
+          ><span>Autoplay</span>
+        </button>
+        <label class="speed" for="spd"
+          ><span class="hide-s">Speed</span
+          ><input type="range" id="spd" min="0.25" max="3" step="0.25" value="1" /><output id="spdo"
+            >1×</output
+          ></label
+        >
+        <span class="sep hide-s"></span>
+        <button class="lk" id="flightbtn" aria-expanded="false" aria-controls="board">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M10 5 0 .5 1.8 5 0 9.5z" /></svg>Flights
+        </button>
+        <button class="lk" id="mapbtn" aria-expanded="false" aria-controls="map">
+          <svg viewBox="0 0 10 10" aria-hidden="true">
+            <path d="M0 1.5 3.3 0l3.4 1.5L10 0v8.5L6.7 10 3.3 8.5 0 10z" opacity=".9" /></svg
+          >Map
+        </button>
+        <a class="lk" href="#quick"
+          ><svg viewBox="0 0 10 10" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M3.8 0h2.4v1.3H3.8zM5 1.9A4.05 4.05 0 1 0 5 10 4.05 4.05 0 0 0 5 1.9zM4.45 3.5h1.1v3h-1.1z"
+            /></svg
+          >30 sec</a
+        >
+        <a class="lk" href="#projects"
+          ><svg viewBox="0 0 10 10" aria-hidden="true">
+            <path fill-rule="evenodd" d="M.6 0h8.8v10H.6zM2 1.4v5h6v-5z" /></svg
+          >Projects</a
+        >
+        <a class="lk" href="#contact"
+          ><svg viewBox="0 0 10 10" aria-hidden="true">
+            <path class="fl" d="M.3 1h9.4L5 4.9z" />
+            <path d="M0 2.1 5 6.2l5-4.1V9H0z" /></svg
+          >Contact</a
+        >
+        <button class="lk hide-s" id="viewbtn" aria-expanded="false" aria-controls="view" aria-label="Camera">
+          <svg viewBox="0 0 12 10" aria-hidden="true">
+            <path d="M0 1.5h7.6v7H0zM8.4 4.3 12 2v6L8.4 5.7z" />
+          </svg>
+        </button>
+      </nav>
+      <button class="lk" id="lang"><span data-l="en">EN</span><i>/</i><span data-l="fr">FR</span></button>
+    </header>
+    <nav id="chaps" aria-label="Chapters"></nav>
+    <div id="view" hidden>
+      <p class="k"><span>Camera</span><span>C to toggle</span></p>
+      <label for="v-yaw"
+        >Angle from the right <output id="o-yaw"></output
+        ><input type="range" id="v-yaw" min="-30" max="30" step="1"
+      /></label>
+      <label for="v-tilt"
+        >Looking down <output id="o-tilt"></output><input type="range" id="v-tilt" min="0" max="25" step="1"
+      /></label>
+      <label for="v-dist"
+        >Distance <output id="o-dist"></output><input type="range" id="v-dist" min="12" max="32" step="0.5"
+      /></label>
+      <button class="lk" id="v-reset">Reset to default</button>
     </div>
+    <div id="vig"></div>
+    <div id="chap" class="swap" aria-live="polite">
+      <p class="k" id="cn"></p>
+      <span class="d" id="cd"></span>
+      <p class="t" id="ct"></p>
+    </div>
+    <p id="hint" class="k">
+      <svg class="hm1" viewBox="0 0 24 38" aria-hidden="true">
+        <rect x="1" y="1" width="22" height="36" rx="11" />
+        <path class="wh" d="M12 8v6" /></svg
+      ><svg class="hm2" viewBox="0 0 30 46" aria-hidden="true">
+        <rect x="5" y="1" width="20" height="44" rx="4.4" />
+        <path class="sp" d="M13 4.6h4" />
+        <path class="tr" d="M15 34V15" />
+        <circle class="fg" cx="15" cy="34" r="4.2" /></svg
+      ><span>Scroll to fly, click the scenery</span>
+    </p>
+    <p id="sub" class="off" aria-live="polite"><span></span></p>
+    <div
+      id="prog"
+      role="slider"
+      tabindex="0"
+      aria-label="Position in the journey"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <i></i
+      ><s
+        ><svg viewBox="0 0 34 18" aria-hidden="true">
+          <g stroke="#8f8672" stroke-width=".55" stroke-linejoin="round">
+            <polygon class="p3" points="32.5,8.6 5.6,1.2 3.4,6.6" />
+            <polygon class="p2" points="32.5,8.6 3.4,6.6 5.2,15.6" />
+            <polygon class="p1" points="32.5,8.6 1,3.6 3.6,8.2" />
+          </g></svg></s
+      ><em id="ptip" class="k"></em><span id="tc" class="k"></span>
+    </div>
+    <div id="end">
+      <p class="k" id="endk">What’s next</p>
+      <h2 id="tbw"></h2>
+      <p>The next project, the next idea. Still being folded.</p>
+      <div class="next">
+        <p class="k"><i></i>Next flight</p>
+        <a class="nd" id="nextf" href="#">Next flight<span>Board now →</span></a>
+      </div>
+      <div class="row2">
+        <button class="lk" id="again">↺ Fly again</button
+        ><button class="lk" id="other">Choose another flight →</button
+        ><a class="lk" href="#projects">All projects →</a><a class="lk" href="#contact">Say hello →</a>
+      </div>
+      <p class="k" id="secrets"></p>
+    </div>
+    <div id="player" role="group" aria-label="Player"></div>
+    <div id="toast" role="status"></div>
+    <div id="cur" class="off" aria-hidden="true"><i></i></div>
+    <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt" hidden>
+      <aside class="sheet">
+        <div class="shd"><span class="k" id="mc"></span><button class="lk" id="mx">Close ✕</button></div>
+        <img id="mi" alt="" />
+        <div class="sb">
+          <h2 id="mt"></h2>
+          <p id="ms"></p>
+          <div id="mdw">
+            <p class="k">What I did</p>
+            <ul class="dash" id="md"></ul>
+          </div>
+          <div id="mgw">
+            <p class="k">Tools</p>
+            <p class="tags" id="mg"></p>
+          </div>
+          <p class="plinks" id="ml" hidden></p>
+          <div class="acts">
+            <a class="lk" id="mp" href="#">Open case file →</a
+            ><button class="lk" id="mb">← Back to the flight</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <div id="map" role="dialog" aria-modal="true" aria-labelledby="mapt" hidden>
+      <div class="mapsheet">
+        <div class="shd">
+          <span class="k" id="mapt">Flight map</span><span class="k hide-s">Press M to toggle</span
+          ><button class="lk" id="mapx">Close ✕</button>
+        </div>
+        <div class="mapscroll">
+          <svg
+            id="mapsvg"
+            viewBox="0 0 1000 250"
+            role="img"
+            aria-label="Map of the whole journey with numbered project pins"
+          ></svg>
+        </div>
+        <ol class="legend" id="legend"></ol>
+      </div>
+    </div>
+    <section id="land" aria-labelledby="lname" hidden>
+      <p class="k"><i></i>Flight log</p>
+      <h1 id="lname" aria-label="Martin Villette"></h1>
+      <p>
+        I’m a software engineer at Amazon in Luxembourg. I love turning the ideas in my head into real things:
+        apps, games and simulations.
+      </p>
+      <div class="lrow">
+        <button class="lk" id="lgo">Choose a flight →</button
+        ><a class="lk" id="lq" href="#quick">In 30 seconds →</a
+        ><a class="lk" href="https://www.linkedin.com/in/martinvillette/" target="_blank" rel="noopener"
+          >LinkedIn ↗</a
+        ><a class="lk" href="https://github.com/MartinVillette" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </section>
+    <div id="board" role="dialog" aria-modal="true" aria-labelledby="bh" hidden>
+      <div class="bsheet">
+        <div class="bhd">
+          <p class="k"><i></i>Departures · <span id="bclock"></span></p>
+          <button class="lk" id="bx">Back to my flight ✕</button>
+        </div>
+        <div class="btitle">
+          <h2 id="bh">Where to?</h2>
+          <p>Each flight tells a different side of the same story. Pick one to take off.</p>
+        </div>
+        <div class="brow bth" aria-hidden="true">
+          <span>Flight</span><span>Destination</span><span class="hm">Route</span><span class="hm">Years</span
+          ><span class="mob-h">Gate</span><span class="sth">Status</span>
+        </div>
+        <ol id="blist"></ol>
+        <p class="k bfoot">
+          <span>Every flight lands in the same place: the next chapter.</span
+          ><span class="hide-s">F opens this board · Esc closes it</span>
+        </p>
+      </div>
+    </div>
+    <div id="veil" aria-live="polite">
+      <p class="k" id="vk"></p>
+      <b id="vt"></b>
+    </div>
+    <main id="page" hidden></main>
 
-    <img src="" alt="" class="project-image">
-    <video class="project-video" muted loop>
-        <source src="" type="video/mp4">
-        Your browser does not support the video tag.
-    </video> -->
-</body>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
 </html>

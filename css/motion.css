@@ -1,0 +1,185 @@
+/* everything answers */
+
+.ghost {
+  position: fixed;
+  inset: 0;
+  z-index: 21;
+  overflow: hidden;
+  color: var(--paper-ink);
+  pointer-events: none;
+}
+.ghost.away {
+  background: var(--paper);
+  will-change: transform;
+  box-shadow: 0 -20px 60px rgba(6, 8, 16, 0.3);
+}
+.ghost:not(.away) .pbar {
+  visibility: hidden;
+}
+.ghost:not(.away) .shot {
+  background: none;
+}
+.glide {
+  position: relative;
+  z-index: 5;
+  will-change: transform;
+}
+.flyer {
+  position: fixed;
+  z-index: 22;
+  object-fit: cover;
+  pointer-events: none;
+  box-shadow: 0 14px 34px rgba(6, 10, 22, 0.3);
+}
+#page {
+  overflow-x: hidden;
+}
+.lk {
+  transition: scale 0.18s;
+}
+.lk:active {
+  scale: 0.94;
+}
+.lk svg,
+.lk svg path {
+  transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+  transform-box: fill-box;
+}
+.pbar .lk svg {
+  order: -1;
+}
+@keyframes slide {
+  from {
+    transform: translateX(103%);
+  }
+}
+.shot img {
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.3s;
+}
+.prow {
+  transition:
+    padding 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+    scale 0.18s;
+}
+.prow:active {
+  scale: 0.988;
+}
+.prow img,
+.prow > span:last-child,
+.pn .k,
+.tags span {
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.pn a:active b {
+  opacity: 0.6;
+}
+.brow {
+  transition:
+    scale 0.18s,
+    background-color 0.2s;
+}
+.brow:active {
+  scale: 0.988;
+}
+.chip:active,
+.legend [data-go]:active {
+  scale: 0.97;
+}
+:is(#page, .ghost) .cont dd a::after {
+  content: '\2197';
+  display: inline-block;
+  margin-left: 0.35em;
+  font-size: 0.7em;
+  opacity: 0.45;
+  transition:
+    transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1),
+    opacity 0.2s;
+}
+@media (hover: hover) {
+  #flightbtn:hover svg {
+    transform: translateX(3px);
+  }
+  #mapbtn:hover svg {
+    transform: rotate(-12deg) scale(1.12);
+  }
+  #viewbtn:hover svg path {
+    transform: translateX(0.6px) scale(1.06);
+  }
+  #auto:hover svg {
+    transform: scale(1.25);
+  }
+  .lk[href='#projects']:hover svg {
+    transform-origin: 50% 0;
+    animation: swing 0.9s ease-in-out;
+  }
+  .lk[href='#contact']:hover .fl {
+    transform-origin: 50% 0;
+    transform: translateY(-0.4px) scaleY(-0.75);
+  }
+  .prow:hover img {
+    transform: rotate(-3deg) scale(1.14);
+  }
+  .prow:hover > span:last-child {
+    transform: translateX(7px);
+  }
+  .pn a:hover .k {
+    transform: translateX(-6px);
+  }
+  .pn .nx:hover .k {
+    transform: translateX(6px);
+  }
+  .tags span:hover {
+    transform: translateY(-3px) rotate(-2deg);
+  }
+  .shot img:hover {
+    box-shadow: 0 34px 70px rgba(0, 0, 0, 0.26);
+  }
+  :is(#page, .ghost) .cont dd a:hover::after {
+    transform: translate(4px, -4px);
+    opacity: 1;
+  }
+}
+@keyframes swing {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: rotate(16deg);
+  }
+  55% {
+    transform: rotate(-11deg);
+  }
+  80% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+#view {
+  animation: drop 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html.menuopen .tools {
+  animation: drop 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lk,
+  .lk svg,
+  .lk svg *,
+  .prow *,
+  .pn *,
+  .tags span,
+  .shot img,
+  #view,
+  .tools,
+  :is(#page, .ghost) .cont dd a::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
