@@ -37,9 +37,9 @@ export const frenchFlights = {
       },
       {
         title: 'Centrale Lyon',
-        era: 'Ingénieur généraliste à Écully',
+        era: 'Ingénieur généraliste',
         lines: [
-          'Avec mes nouveaux résultats, j’ai choisi Centrale Lyon, dans les bois d’Écully.',
+          'Avec mes nouveaux résultats, j’ai choisi Centrale Lyon.',
           'La programmation m’a toujours passionné, mais j’étais curieux de la science en général.',
           'Mécanique des fluides, résistance des matériaux, électronique, signal, maths, physique : un peu de tout.',
           'Pour mon premier stage, j’ai passé un mois à l’atelier de SFAAT, une petite entreprise, à construire une table de refroidissement avec les techniciens.',
@@ -63,7 +63,7 @@ export const frenchFlights = {
         title: 'Luxembourg',
         era: 'Ingénieur logiciel chez Amazon',
         lines: [
-          'Aujourd’hui, je suis ingénieur logiciel chez Amazon, sur le plateau du Kirchberg, au Luxembourg.',
+          'Aujourd’hui, je suis ingénieur logiciel chez Amazon, sur le plateau de Kirchberg, au Luxembourg.',
           'Le rêve de l’époque CodinGame est devenu réalité. Tous les efforts ont payé.',
           'D’abord un stage dans l’équipe quick commerce Europe, qui a mené à un poste à temps plein dans l’équipe Sub-Same-Day Grocery.',
           'À côté, je code toujours pour le plaisir. Donner vie aux idées que j’ai en tête, c’est ce qui me rend heureux…',

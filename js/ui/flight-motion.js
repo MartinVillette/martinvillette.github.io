@@ -5,12 +5,13 @@ import { flightEnd, subtitles, voidStart } from '../core/flights.js';
 import { setAuto } from './autoplay.js';
 import { dragging } from './progress.js';
 
+const MAX_READING_SPEED = 4.5;
 const spring = { velocity: 0, position: 0 };
 
 // slow enough to read each subtitle, quicker where there is nothing to read
 function readingSpeed() {
   const line = subtitles.find((s) => state.autoplayX >= s.x0 && state.autoplayX < s.x1);
-  if (line) return (line.x1 - line.x0) / clamp(line.t.length / 15 + 1.4, 3.2, 9);
+  if (line) return Math.min(MAX_READING_SPEED, (line.x1 - line.x0) / clamp(line.t.length / 15 + 1.4, 3.2, 9));
   return state.autoplayX > voidStart ? 3.2 : 7;
 }
 
