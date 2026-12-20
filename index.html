@@ -4,6 +4,87 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Martin Villette</title>
+    <script>
+      // Inline on purpose: it reloads the page when one of the files fails, then shows a message if that is not enough.
+      {
+        const KEY = 'ppp-retries';
+        const MAX_RETRIES = 2;
+        let settled = false;
+        let messageEl = null;
+
+        const isFrench = () => {
+          let language = null;
+          try {
+            language = JSON.parse(localStorage.getItem('ppp-lang'));
+          } catch {}
+          return language ? language === 'fr' : /^fr/i.test(navigator.language || '');
+        };
+        const showMessage = () => {
+          if (!document.body) return void addEventListener('DOMContentLoaded', showMessage);
+          const [title, retry] = isFrench()
+            ? ['L’avion n’a pas pu décoller.', 'Réessayer']
+            : ['The plane couldn’t take off.', 'Try again'];
+          const link =
+            'color:inherit;font:inherit;background:none;border:0;padding:8px;text-decoration:underline;cursor:pointer';
+          messageEl = document.createElement('div');
+          messageEl.setAttribute('role', 'alert');
+          messageEl.style.cssText =
+            'position:fixed;inset:0;z-index:99;display:grid;place-content:center;gap:14px;padding:24px;text-align:center;color:#fff;background:linear-gradient(#2f6f9c,#4583a8);font:400 17px/1.4 Geist,system-ui,sans-serif';
+          messageEl.innerHTML = `<p style="margin:0;font-size:26px">${title}</p><p style="margin:0">
+            <button type="button" style="${link}">${retry}</button>
+            <a style="${link}" href="https://github.com/MartinVillette">GitHub</a>
+            <a style="${link}" href="https://www.linkedin.com/in/martinvillette/">LinkedIn</a></p>`;
+          messageEl.querySelector('button').onclick = () => location.reload();
+          document.body.append(messageEl);
+        };
+        const refreshFailedFiles = () => {
+          const failed = performance
+            .getEntriesByType('resource')
+            .filter((file) => file.responseStatus >= 400);
+          return Promise.allSettled(failed.map((file) => fetch(file.name, { cache: 'reload' })));
+        };
+        const recover = async (canRetry) => {
+          if (settled) return;
+          settled = true;
+          try {
+            const retries = +sessionStorage.getItem(KEY) || 0;
+            if (!canRetry || retries >= MAX_RETRIES) throw new Error('no retry left');
+            sessionStorage.setItem(KEY, retries + 1);
+          } catch {
+            try {
+              sessionStorage.removeItem(KEY);
+            } catch {}
+            return showMessage();
+          }
+          const pause = new Promise((done) => setTimeout(done, 1200));
+          await Promise.race([
+            Promise.all([pause, refreshFailedFiles()]),
+            new Promise((done) => setTimeout(done, 5000)),
+          ]);
+          location.reload();
+        };
+
+        const onError = ({ target, error, reason }) => {
+          if (target.tagName === 'SCRIPT') return recover(true);
+          if (target.tagName === 'LINK') return target.href.startsWith(location.origin) && recover(true);
+          const stack = (error || reason)?.stack;
+          if (stack?.includes(location.host)) recover(false);
+        };
+        addEventListener('error', onError, true);
+        addEventListener('unhandledrejection', onError);
+
+        // called by loader.js once the world is built
+        window.loadingWorked = () => {
+          settled = true;
+          removeEventListener('error', onError, true);
+          removeEventListener('unhandledrejection', onError);
+          messageEl?.remove();
+          try {
+            sessionStorage.removeItem(KEY);
+          } catch {}
+        };
+      }
+    </script>
     <link rel="icon" href="plane-icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="plane-icon-180.png" />
     <meta
@@ -270,7 +351,10 @@
     </div>
     <main id="page" hidden></main>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+      crossorigin="anonymous"
+    ></script>
     <script type="module" src="js/main.js"></script>
   </body>
 </html>

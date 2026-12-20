@@ -68,6 +68,7 @@
   window.setLoad = (share) => {
     if (share < 1 || worldReady) return;
     worldReady = true;
+    window.loadingWorked?.();
     sendToFilm({ go: 1 });
     safetyTimer = setTimeout(endFilm, SAFETY_DELAY);
   };
