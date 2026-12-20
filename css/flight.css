@@ -506,15 +506,16 @@
   padding: 16px 16px 10px;
   display: grid;
   gap: 12px;
-  background: var(--sheet);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--paper);
+  color: var(--paper-ink);
+  text-shadow: none;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
 }
 #view p {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  color: var(--mute);
+  color: var(--paper-mute);
 }
 #view label {
   display: grid;
@@ -527,12 +528,41 @@
 #view input {
   grid-column: 1/-1;
   width: 100%;
-  accent-color: var(--acc);
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
   margin: 0;
   min-height: 26px;
+  cursor: pointer;
+}
+#view input::-webkit-slider-runnable-track {
+  height: 1px;
+  background: rgba(18, 18, 18, 0.4);
+}
+#view input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -6px;
+  width: 13px;
+  height: 13px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--acc);
+}
+#view input::-moz-range-track {
+  height: 1px;
+  background: rgba(18, 18, 18, 0.4);
+}
+#view input::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--acc);
 }
 #view .lk {
   justify-self: start;
+  color: inherit;
+  text-shadow: none;
 }
 
 /* ending */

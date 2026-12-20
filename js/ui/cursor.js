@@ -72,7 +72,7 @@ function updateCursor(now) {
   cursor.y += (cursor.ty - cursor.y) * k;
   const t = cursor.el && cursor.el.closest ? cursor.el : null;
   const ui = t && t.closest('a,button,input,label,#prog');
-  const lt = t && t.closest('#page,.sheet,.bsheet,.mapsheet');
+  const lt = t && t.closest('#page,#view,.sheet,.bsheet,.mapsheet');
   const wd = t && t.id === 'c';
   const m =
     (lt ? 'ink ' : '') +
